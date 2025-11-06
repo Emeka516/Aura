@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Code Orbit Landing Page</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+
+      /* Fade-in for lazy-loaded images */
+      .lazy-img {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 1s ease, transform 1s ease;
+      }
+      .lazy-img.loaded {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Navbar blur effect */
+      .nav-blur {
+        background-color: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(10px);
+      }
+    </style>
+  </head>
+
+  <body class="bg-white text-gray-800 font-sans antialiased">
+    <!-- Navbar -->
+    <header class="fixed top-0 inset-x-0 z-50 shadow-sm nav-blur">
+      <nav
+        class="max-w-7xl mx-auto flex justify-between items-center py-4 px-6 md:px-10"
+      >
+        <a
+          href="#hero"
+          class="text-2xl font-bold text-purple-700 tracking-tight hover:text-purple-800 transition"
+          >Auroa Studio</a
+        >
+
+        <ul class="hidden md:flex space-x-8 font-medium text-purple-700">
+          <li><a href="#hero" class="hover:text-purple-500">Home</a></li>
+          <li><a href="#about" class="hover:text-purple-500">About</a></li>
+          <li><a href="#services" class="hover:text-purple-500">Services</a></li>
+          <li><a href="#contact" class="hover:text-purple-500">Contact</a></li>
+        </ul>
+
+        <button
+          id="menu-btn"
+          class="md:hidden text-purple-700 focus:outline-none focus:ring-2 focus:ring-purple-400 rounded-md"
+        >
+          <!-- Mobile menu icon -->
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-7 w-7"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 6h16M4 12h16M4 18h16"
+            />
+          </svg>
+        </button>
+      </nav>
+
+      <!-- Mobile menu -->
+      <div
+        id="mobile-menu"
+        class="hidden flex-col items-center bg-white border-t border-gray-200 shadow-md py-4 space-y-4 text-purple-700 font-medium md:hidden"
+      >
+        <a href="#hero" class="hover:text-purple-500">Home</a>
+        <a href="#about" class="hover:text-purple-500">About</a>
+        <a href="#services" class="hover:text-purple-500">Services</a>
+        <a href="#contact" class="hover:text-purple-500">Contact</a>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section
+      id="hero"
+      class="min-h-screen flex flex-col justify-center items-center text-center px-6 pt-24 bg-gradient-to-b from-purple-100 to-white"
+    >
+      <h1
+        class="text-5xl md:text-6xl font-extrabold text-purple-700 leading-tight mb-4"
+      >
+        Crafting Beautiful <br />
+        Digital Experiences
+      </h1>
+      <p class="text-gray-600 max-w-xl mx-auto text-lg mb-8">
+        Elegant, modern, and high-performance websites designed to inspire,
+        engage, and convert.
+      </p>
+      <a
+        href="#services"
+        class="bg-purple-600 text-white px-8 py-3 rounded-full font-semibold shadow hover:bg-purple-700 transition"
+        >Explore Our Services</a
+      >
+    </section>
+
+    <!-- About -->
+    <section id="about" class="max-w-6xl mx-auto px-6 py-20 text-center">
+      <h2 class="text-3xl md:text-4xl font-bold text-purple-700 mb-6">
+        About Us
+      </h2>
+      <p class="text-gray-600 max-w-2xl mx-auto">
+        We are a creative digital studio dedicated to building beautiful,
+        user-focused web solutions. Our team blends design, technology, and
+        strategy to help brands thrive in the digital age.
+      </p>
+
+      <img
+        data-src="https://images.unsplash.com/photo-1522075469751-3a6694fb2f61"
+        alt="Creative team collaboration"
+        class="lazy-img mx-auto rounded-2xl shadow-lg mt-10 w-full max-w-lg"
+      />
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="bg-purple-50 py-20">
+      <div class="max-w-6xl mx-auto px-6 text-center">
+        <h2 class="text-3xl md:text-4xl font-bold text-purple-700 mb-12">
+          Our Services
+        </h2>
+
+        <div class="grid md:grid-cols-3 gap-10">
+          <div
+            class="p-8 bg-white rounded-2xl shadow-md hover:shadow-lg transition"
+          >
+            <h3 class="text-xl font-semibold text-purple-700 mb-2">
+              Web Development
+            </h3>
+            <p class="text-gray-600">
+              Modern, scalable, and responsive websites that perform beautifully
+              on all devices.
+            </p>
+          </div>
+
+          <div
+            class="p-8 bg-white rounded-2xl shadow-md hover:shadow-lg transition"
+          >
+            <h3 class="text-xl font-semibold text-purple-700 mb-2">
+              UI/UX Design
+            </h3>
+            <p class="text-gray-600">
+              Elegant and intuitive interfaces that create meaningful user
+              experiences.
+            </p>
+          </div>
+
+          <div
+            class="p-8 bg-white rounded-2xl shadow-md hover:shadow-lg transition"
+          >
+            <h3 class="text-xl font-semibold text-purple-700 mb-2">
+              Brand Strategy
+            </h3>
+            <p class="text-gray-600">
+              Crafting visual identities and digital strategies that make your
+              brand stand out.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="max-w-6xl mx-auto px-6 py-20 text-center">
+      <h2 class="text-3xl md:text-4xl font-bold text-purple-700 mb-6">
+        Get in Touch
+      </h2>
+      <p class="text-gray-600 mb-8">
+        Have a vision in mind? Let’s make it real — contact us today!
+      </p>
+      <a
+        href="mailto:hello@brandname.com"
+        class="bg-purple-600 text-white px-8 py-3 rounded-full font-semibold shadow hover:bg-purple-700 transition"
+        >Contact Us</a
+      >
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-purple-700 text-white py-6 text-center">
+      <p class="text-sm">
+        © <span id="year"></span> BrandName. All rights reserved.
+      </p>
+    </footer>
+
+    <!-- JS -->
+    <script>
+      // Dynamic year
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      // Lazy load images
+      const lazyImages = document.querySelectorAll(".lazy-img");
+      const observer = new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            const img = entry.target;
+            img.src = img.dataset.src;
+            img.addEventListener("load", () => img.classList.add("loaded"));
+            observer.unobserve(img);
+          });
+        },
+        { root: null, threshold: 0.2 }
+      );
+      lazyImages.forEach(img => observer.observe(img));
+
+      // Mobile menu toggle
+      const menuBtn = document.getElementById("menu-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+
+      menuBtn.addEventListener("click", () => {
+        mobileMenu.classList.toggle("hidden");
+      });
+    </script>
+  </body>
+</html>
